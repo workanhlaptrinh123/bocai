@@ -16,8 +16,10 @@ bash verify-release-clean.sh
 docker load -i golden-image.tar.gz
 ```
 
-Sau khi chuẩn bị watchdog center theo hướng dẫn bên dưới, điền thông tin vào
-một bản sao riêng của `settings.example.json`, rồi chạy
+Installer tự khởi tạo watchdog center tối thiểu tại
+`/root/Automation/watchdog/shared_self_healing` trên VPS mới; nếu máy đã có
+center riêng thì chỉ bổ sung các file còn thiếu. Điền thông tin vào một bản sao
+riêng của `settings.example.json`, rồi chạy
 `bash install.sh /đường/dẫn/riêng/customer.json dry-run` trước khi cài thật.
 
 ## New Docker members: Telegram and Zalo

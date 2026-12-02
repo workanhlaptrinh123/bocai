@@ -21,6 +21,26 @@ docker run --rm --network none --entrypoint /bin/sh "$IMAGE" -c \
   'test "$(node --version)" = v24.22.1 && openclaw --version | grep -Eq "^OpenClaw 2026\\.12\\.1([[:space:]]|$)" && command -v libreoffice >/dev/null' \
   || { echo 'Required runtime or LibreOffice version check failed' >&2; exit 1; }
 CENTER=/root/Automation/watchdog/shared_self_healing
+WATCHDOG_TEMPLATE="$BASE/watchdog/shared_self_healing"
+if [[ "${2:-}" == dry-run ]]; then
+  if [[ ! -f "$CENTER/project_config.json" || ! -x "$CENTER/run_project.sh" ]]; then
+    echo "Would initialize shared watchdog center at $CENTER"
+  fi
+  echo "Would create user-$NAME with independent persistent data; no member changes made"
+  exit 0
+fi
+[[ -d "$WATCHDOG_TEMPLATE" ]] || { echo 'Bundled watchdog center is missing' >&2; exit 1; }
+install -d -m 700 "$CENTER" "$CENTER/scripts" "$CENTER/logs" "$CENTER/state"
+for watchdog_file in \
+  project_config.json \
+  run_project.sh \
+  scripts/check_member_gateway_supervisor.py \
+  scripts/check_member_zalouser.sh \
+  scripts/check_member_resource_guard.py; do
+  if [[ ! -e "$CENTER/$watchdog_file" ]]; then
+    install -m 700 "$WATCHDOG_TEMPLATE/$watchdog_file" "$CENTER/$watchdog_file"
+  fi
+done
 [[ -f "$CENTER/project_config.json" && -x "$CENTER/run_project.sh" && \
    -f "$CENTER/scripts/check_member_gateway_supervisor.py" && \
    -f "$CENTER/scripts/check_member_zalouser.sh" && \
@@ -35,7 +55,6 @@ with open(sys.argv[1], encoding='utf-8') as stream:
 PY
 command -v crontab >/dev/null && command -v flock >/dev/null \
   || { echo 'Required watchdog commands are unavailable; no member changes made' >&2; exit 1; }
-[[ "${2:-}" != dry-run ]] || { echo "Would create user-$NAME with independent persistent data; no member changes made"; exit 0; }
 umask 077
 mkdir -p "$(dirname "$DATA")"
 mkdir "$DATA"
