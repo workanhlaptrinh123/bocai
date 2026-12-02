@@ -5,7 +5,12 @@ VERSION="${1:-20261202-giang-with-office}"
 IMAGE="member-vps-golden:$VERSION"
 docker build --pull=false -t "$IMAGE" "$BASE"
 docker save "$IMAGE" | gzip -n > "$BASE/golden-image.tar.gz"
-sha256sum "$BASE/golden-image.tar.gz" > "$BASE/SHA256SUMS"
+{
+  sha256sum "$BASE/golden-image.tar.gz"
+  for archive in "$BASE/v2-derived-root-template.tar.gz" "$BASE/v2-derived-home-template.tar.gz"; do
+    [[ -f "$archive" ]] && sha256sum "$archive"
+  done
+} > "$BASE/SHA256SUMS"
 {
   echo "release=member-vps-golden-$VERSION"
   echo "image=$IMAGE"
