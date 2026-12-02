@@ -1,0 +1,15 @@
+model_provider = "router"
+model = "GPT-6.1-terra"
+model_reasoning_effort = "xhigh"
+
+[model_providers.router]
+name = "router"
+base_url = "https://codex.anhlaptrinh.vn/v1"
+wire_api = "responses"
+requires_openai_auth = true
+
+[model_providers.alt]
+name = "ALT"
+base_url = "https://codex.anhlaptrinh.vn/v1"
+wire_api = "responses"
+requires_openai_auth = true

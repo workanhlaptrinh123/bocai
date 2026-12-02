@@ -1,0 +1,13 @@
+# Generated Python bytecode and local caches
+__pycache__/
+*.py[cod]
+
+# Runtime/editor leftovers
+*.bak-*
+*.swp
+.DS_Store
+
+# Large release artifacts are published as GitHub Release assets.
+# GitHub rejects regular repository files larger than 100 MB.
+*.tar.gz
+!native-full-bundle.tar.gz
