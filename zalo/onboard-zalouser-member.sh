@@ -83,13 +83,14 @@ if [[ "$MODE" == dry-run ]]; then
 fi
 
 umask 077
+mkdir -p /root/_Backups
 backup="$(mktemp -d "/root/_Backups/zalo-${MEMBER_LABEL}-XXXXXXXX")"
 docker cp "$CONTAINER:/root/.openclaw/openclaw.json" "$backup/openclaw.json"
 chmod 600 "$backup/openclaw.json"
 if [[ -z "$installed_version" ]]; then
-  global_plugin="$(runtime npm root -g 2>/dev/null)/@openclaw/zalouser"
   global_version=""
-  if [[ -f "$global_plugin/package.json" ]]; then
+  if npm_root="$(runtime npm root -g 2>/dev/null)" && [[ "$npm_root" == /* ]]; then
+    global_plugin="$npm_root/@openclaw/zalouser"
     global_version="$(runtime node -e 'const p=require(process.argv[1]); process.stdout.write(String(p.version||""))' "$global_plugin/package.json" 2>/dev/null || true)"
   fi
   if [[ "$global_version" == "$core_version" ]]; then
