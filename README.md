@@ -22,6 +22,15 @@ center riêng thì chỉ bổ sung các file còn thiếu. Điền thông tin v�
 riêng của `settings.example.json`, rồi chạy
 `bash install.sh /đường/dẫn/riêng/customer.json dry-run` trước khi cài thật.
 
+## Cài bằng bot chỉ với một lần cung cấp thông tin
+
+Nếu muốn bot tự triển khai trên VPS, gửi bot đọc file
+[BOT-INSTALL-PROMPT.md](BOT-INSTALL-PROMPT.md). File này có prompt hoàn chỉnh,
+mẫu JSON cần cung cấp, quy tắc giữ kín Telegram token/API key, kiểm tra
+checksum, dry-run, apply, kiểm tra hai mount `root/home` và các bước quét QR
+Zalo sau cài. Bot không cần mật khẩu Zalo; đăng nhập Zalo được hoàn tất bằng QR
+sau khi container chạy.
+
 ## New Docker members: Telegram and Zalo
 
 The Docker installer prepares the matching Zalo plugin and owner-only Telegram
